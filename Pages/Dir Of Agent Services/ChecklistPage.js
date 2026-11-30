@@ -323,9 +323,11 @@ exports.ChecklistPage = class ChecklistPage {
         await expect(this.publishChecklist).toBeVisible({ timeout: 20000 });
         await expect(this.publishChecklist).toBeEnabled();
         // Start polling for toast BEFORE clicking Publish — survives navigation, catches brief toasts
+        // Skip leftover "Activity added/updated" toasts from the saves above (they linger on slower runs, e.g. CI)
         const toastPoll1 = this.page.waitForFunction(() => {
             const el = document.querySelector('[data-testid="toast-body"], [data-testid="toast-content"]');
-            return el && el.textContent.trim() ? el.textContent.trim() : null;
+            const text = el ? el.textContent.trim() : '';
+            return text && !/^Activity /i.test(text) ? text : null;
         }, null, { timeout: 20000, polling: 100 });
 
         await this.publishChecklist.click();
@@ -414,9 +416,11 @@ exports.ChecklistPage = class ChecklistPage {
         const publishBtn = this.page.locator(':has-text("Publish")').last();
         await publishBtn.waitFor({ state: 'visible', timeout: 20000 });
         // Start polling for toast BEFORE clicking Publish
+        // Skip leftover "Activity added/updated" toasts, as in the Agent Onboarding publish above
         const toastPoll2 = this.page.waitForFunction(() => {
             const el = document.querySelector('[data-testid="toast-body"], [data-testid="toast-content"]');
-            return el && el.textContent.trim() ? el.textContent.trim() : null;
+            const text = el ? el.textContent.trim() : '';
+            return text && !/^Activity /i.test(text) ? text : null;
         }, null, { timeout: 20000, polling: 100 });
 
         await publishBtn.dispatchEvent('click');

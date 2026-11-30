@@ -6,6 +6,9 @@ on:
     branches: [ main, master ]
   # Also allows a manual run from Actions → Playwright Tests → Run workflow
   workflow_dispatch:
+  # Scheduled run on main: every Monday 03:30 UTC = 9:00 AM IST (GitHub may start it a few minutes late)
+  schedule:
+    - cron: '30 3 * * 1'
 jobs:
   test:
     timeout-minutes: 60

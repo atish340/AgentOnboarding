@@ -214,12 +214,16 @@ exports.SigningTemplatesPage = class SigningTemplatesPage {
         await this.submitCreateTemplateBtn.click();
         console.log('>>> Clicked "Create Template"');
 
+        // The create form closing (app moves to the template editor) is the success signal; the toast is
+        // brief and can already be gone by then on slower runs (CI), so it's only logged when caught
         await Promise.race([
             this.createTemplateFormTitle.waitFor({ state: 'hidden', timeout: 45000 }),
             this.successToast.waitFor({ state: 'visible', timeout: 45000 }),
         ]);
-        await expect(this.successToast).toBeVisible({ timeout: 15000 });
-        console.log(`>>> Toast: ${await this.successToast.textContent()}`);
+        const toastText = await this.successToast.textContent({ timeout: 2000 }).catch(() => null);
+        if (toastText) console.log(`>>> Toast: ${toastText.trim()}`);
+        await expect(this.createTemplateFormTitle).toBeHidden({ timeout: 45000 });
+        console.log('>>> Template created — create form closed');
 
         // clean up the generated test PDF — no longer needed once the upload has completed
         if (this._uploadedPdfPath) {

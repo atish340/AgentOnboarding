@@ -32,7 +32,8 @@ class AgentRosterPage {
     }
 
     async verifySearchName(name) {
-        await expect(this.agentNameResult).toHaveText(name);
+        // filtered results can take a while to replace the unfiltered list on slower runs (CI)
+        await expect(this.agentNameResult).toHaveText(name, { timeout: 30000 });
     }
 
     async viewAgentProfile() {

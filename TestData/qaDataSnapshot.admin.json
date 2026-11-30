@@ -93,7 +93,25 @@
     "Mumbai",
     "Pune"
   ],
-  "topPerformers": [],
+  "topPerformers": {
+    "capturedAt": "2026-11-30T09:15:15.651Z",
+    "current": [
+      "Amar K (amark@yopmail.com)"
+    ],
+    "availableToAdd": [
+      "Aramat Jail",
+      "Bryan L",
+      "Erxdl Daep",
+      "Gafur Karta",
+      "Goa Staff",
+      "Jay P",
+      "Marketing Head",
+      "Pune Director",
+      "Pxbku Yjfexz",
+      "Tejkn Fany"
+    ],
+    "note": "Each Add Top Performer run (local or CI) uses one candidate. Cleaned by user 2026-11-30."
+  },
   "topPerformerCandidates": [
     "Amar K",
     "Gafur Karta",
